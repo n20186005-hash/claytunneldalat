@@ -22,6 +22,11 @@ interface Props {
   noIndex?: boolean;
   i18n?: boolean;
   canonicalOverride?: string;
+  /**
+   * Explicit hreflang set. Used by English-only pages so that translations
+   * which do not exist are never advertised.
+   */
+  alternates?: { lang: string; href: string }[];
 }
 
 const {
@@ -33,13 +38,22 @@ const {
   noIndex = false,
   i18n = true,
   canonicalOverride,
+  alternates: alternatesOverride,
 } = Astro.props;
 
 const meta = localeMeta[locale];
 const t = ui[locale];
 const canonicalPath = canonicalOverride ?? localizedPath(locale, routeKey);
 const canonical = new URL(canonicalPath, SITE_URL).href;
-const alternates = i18n ? hreflangAlternates(routeKey) : [];
+const alternates =
+  alternatesOverride ?? (i18n ? hreflangAlternates(routeKey) : []);
+/** Untranslated pages point the language menu at each locale's home. */
+const switcherHref = (target: Locale) =>
+  alternatesOverride && target !== locale
+    ? localizedPath(target, "home")
+    : target === locale
+      ? canonicalPath
+      : localizedPath(target, routeKey);
 const home = localizedPath(locale, "home");
 const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const topicCards = [
@@ -75,7 +89,7 @@ const topicTitles: Record<"ticket" | "transport" | "highlights", string> = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noIndex && <link rel="canonical" href={canonical} />}
-    {(noIndex || !i18n) && <meta name="robots" content="noindex,follow" />}
+    {noIndex && <meta name="robots" content="noindex,follow" />}
     {
       alternates.map((alt) => (
         <link rel="alternate" hreflang={alt.lang} href={alt.href} />
@@ -167,7 +181,7 @@ const topicTitles: Record<"ticket" | "transport" | "highlights", string> = {
               locales.map((l) => (
                 <li>
                   <a
-                    href={localizedPath(l, routeKey)}
+                    href={switcherHref(l)}
                     hreflang={localeMeta[l].hreflang}
                     class={`block px-4 py-2 text-sm hover:bg-[#dbe7df] ${l === locale ? "font-black" : ""}`}
                   >
@@ -208,6 +222,45 @@ const topicTitles: Record<"ticket" | "transport" | "highlights", string> = {
                 ))
               }
             </ul>
+            {
+              locale === "en" && (
+                <div class="mt-6">
+                  <div class="kicker text-[#9bc3bb]">Travel guides</div>
+                  <ul class="mt-3 space-y-2 text-sm">
+                    <li>
+                      <a href="/opening-hours/" class="hover:text-white">
+                        Opening hours
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/photo-spots/" class="hover:text-white">
+                        Photo spots
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/nearby/tuyen-lam-lake/" class="hover:text-white">
+                        Tuyen Lam Lake
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/itineraries/half-day/" class="hover:text-white">
+                        Half-day itinerary
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/food/near-clay-tunnel/" class="hover:text-white">
+                        Where to eat
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/#guides" class="underline hover:text-white">
+                        All 36 guides
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              )
+            }
           </div>
           <div>
             <div class="kicker text-[#9bc3bb]">{t.footer.legal}</div>

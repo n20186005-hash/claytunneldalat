@@ -1,11 +1,11 @@
 import type { GuideContent } from "./types";
 export const en: GuideContent = {
-  metaTitle: "Clay Tunnel Da Lat | Ticket Price, Hours & Visitor Guide",
+  metaTitle: "Clay Tunnel Da Lat – Tickets, Hours, Photos & Travel Guide",
   metaDescription:
-    "Plan Đường Hầm Điêu Khắc in Da Lat: what is verified about tickets and hours, provincial tourism sources, transport checks, sculpture themes and weather.",
+    "Plan your visit to Clay Tunnel Da Lat (Sculpture Tunnel): directory-listed entrance prices, opening hours to confirm, the sculpture route, photo spots, directions and Tuyen Lam Lake nearby.",
   heroKicker: "Da Lat · Lam Dong · Vietnam",
-  heroTitle: "Đường Hầm Điêu Khắc",
-  heroSub: "Clay Tunnel · Da Lat",
+  heroTitle: "Clay Tunnel Da Lat",
+  heroSub: "– Sculpture Tunnel · Đường Hầm Điêu Khắc",
   heroLead:
     "A sculpture attraction in the Tuyen Lam tourism area. The provincial directory describes architectural and landscape reproductions made with unbaked clay; check admission and access before travelling.",
   heroStats: [

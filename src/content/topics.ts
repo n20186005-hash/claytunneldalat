@@ -4,9 +4,9 @@ export type TopicKey = "ticket" | "transport" | "highlights";
 export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
   en: {
     ticket: {
-      metaTitle: "Ticket price and opening information | Clay Tunnel · Da Lat",
+      metaTitle: "Clay Tunnel Da Lat Entrance Fee in VND & Opening Hours",
       metaDescription:
-        "Current fees, categories and last entry need confirmation. Compare the dated Maps snapshot with the undated provincial directory rather than treating either as a live ticket offer.",
+        "The provincial directory lists a 30,000–60,000 VND range and 06:00–18:00 hours; the 30 October 2026 Maps snapshot showed 17:00 closing. Confirm the current fee, last entry and any child rule before buying.",
       h1: "Ticket price and opening information",
       lead: "Current fees, categories and last entry need confirmation. Compare the dated Maps snapshot with the undated provincial directory rather than treating either as a live ticket offer.",
       card: "Ticket price and opening information",
@@ -49,9 +49,9 @@ export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
       ],
     },
     transport: {
-      metaTitle: "Getting to the Clay Tunnel | Clay Tunnel · Da Lat",
+      metaTitle: "How to Get to Clay Tunnel Da Lat – Taxi, Grab & Directions",
       metaDescription:
-        "Use the attraction’s name and directory address, then confirm the entrance and return transport. No fixed bus, fare, distance or journey time is verified.",
+        "Use the Đường Hoa Hồng address in the Tuyen Lam tourism area, agree a lawful drop-off and plan the return ride. No fixed bus route, fare, distance or journey time is verified.",
       h1: "Getting to the Clay Tunnel",
       lead: "Use the attraction’s name and directory address, then confirm the entrance and return transport. No fixed bus, fare, distance or journey time is verified.",
       card: "Getting to the Clay Tunnel",
@@ -91,9 +91,9 @@ export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
       ],
     },
     highlights: {
-      metaTitle: "Sculpture themes and visiting checks | Clay Tunnel · Da Lat",
+      metaTitle: "Clay Tunnel Da Lat Highlights & Sculpture Photo Spots",
       metaDescription:
-        "The provincial directory describes sculptural representations of Da Lat and Vietnamese architecture and landscapes. What is open and what photography is permitted still need checking.",
+        "What to look for along the sculpture path: clay reproductions of Da Lat and Vietnamese landmarks and landscapes, photo etiquette, and what still needs checking before you travel.",
       h1: "Sculpture themes and visiting checks",
       lead: "The provincial directory describes sculptural representations of Da Lat and Vietnamese architecture and landscapes. What is open and what photography is permitted still need checking.",
       card: "Sculpture themes and visiting checks",
@@ -145,9 +145,9 @@ export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
   },
   vi: {
     ticket: {
-      metaTitle: "Giá vé và thông tin giờ mở cửa | Clay Tunnel · Đà Lạt",
+      metaTitle: "Giá vé Đường Hầm Điêu Khắc Đà Lạt (VNĐ) & Giờ Mở Cửa",
       metaDescription:
-        "Cần xác nhận giá hiện tại, nhóm vé và giờ nhận khách cuối. So sánh ảnh chụp Maps có ngày với danh bạ tỉnh không ghi ngày hiệu lực; không coi là vé đang chào bán.",
+        "Danh bạ tỉnh ghi khoảng 30.000–60.000 VNĐ và 06:00–18:00; ảnh chụp Maps ngày 30/10/2026 hiển thị đóng 17:00. Xác nhận giá hiện tại, lượt vào cuối và quy định trẻ em trước khi mua.",
       h1: "Giá vé và thông tin giờ mở cửa",
       lead: "Cần xác nhận giá hiện tại, nhóm vé và giờ nhận khách cuối. So sánh ảnh chụp Maps có ngày với danh bạ tỉnh không ghi ngày hiệu lực; không coi là vé đang chào bán.",
       card: "Giá vé và thông tin giờ mở cửa",
@@ -190,9 +190,9 @@ export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
       ],
     },
     transport: {
-      metaTitle: "Cách đến Đường Hầm Điêu Khắc | Clay Tunnel · Đà Lạt",
+      metaTitle: "Cách đến Đường Hầm Điêu Khắc Đà Lạt – Taxi, Grab & Chỉ Đường",
       metaDescription:
-        "Dùng tên điểm đến và địa chỉ trong danh bạ rồi xác nhận cổng và chuyến về. Chưa xác minh tuyến xe buýt, giá cước, khoảng cách hay thời gian cố định.",
+        "Dùng địa chỉ Đường Hoa Hồng trong khu du lịch hồ Tuyền Lâm, thống nhất điểm dừng hợp pháp và chuyến về. Chưa xác minh tuyến xe buýt, giá cước, khoảng cách hay thời gian cố định.",
       h1: "Cách đến Đường Hầm Điêu Khắc",
       lead: "Dùng tên điểm đến và địa chỉ trong danh bạ rồi xác nhận cổng và chuyến về. Chưa xác minh tuyến xe buýt, giá cước, khoảng cách hay thời gian cố định.",
       card: "Cách đến Đường Hầm Điêu Khắc",
@@ -232,9 +232,9 @@ export const topics: Record<Locale, Record<TopicKey, TopicContent>> = {
       ],
     },
     highlights: {
-      metaTitle: "Chủ đề điêu khắc và lưu ý tham quan | Clay Tunnel · Đà Lạt",
+      metaTitle: "Điểm nổi bật & Góc Chụp Ảnh Đường Hầm Điêu Khắc Đà Lạt",
       metaDescription:
-        "Danh bạ tỉnh giới thiệu mô hình kiến trúc, cảnh quan Đà Lạt và Việt Nam. Khu đang mở và quy định chụp ảnh vẫn cần xác nhận.",
+        "Những gì cần xem trên tuyến điêu khắc: mô hình đất sét về kiến trúc, cảnh quan Đà Lạt và Việt Nam, quy định chụp ảnh và các điểm cần xác nhận trước khi đi.",
       h1: "Chủ đề điêu khắc và lưu ý tham quan",
       lead: "Danh bạ tỉnh giới thiệu mô hình kiến trúc, cảnh quan Đà Lạt và Việt Nam. Khu đang mở và quy định chụp ảnh vẫn cần xác nhận.",
       card: "Chủ đề điêu khắc và lưu ý tham quan",

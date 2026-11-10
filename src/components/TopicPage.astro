@@ -23,6 +23,24 @@ const photos: Record<TopicKey, "tunnel" | "tunnel2" | "lake"> = {
   transport: "lake",
   highlights: "tunnel",
 };
+/** English-only expansion pages that answer the next question for this topic. */
+const guideLinks: Record<TopicKey, { href: string; label: string }[]> = {
+  ticket: [
+    { href: "/opening-hours/", label: "Opening hours and last entry" },
+    { href: "/family-with-kids/", label: "Visiting with children" },
+    { href: "/visit-duration/", label: "How long a visit takes" },
+  ],
+  transport: [
+    { href: "/taxi-grab-guide/", label: "Taxi and Grab guide" },
+    { href: "/parking/", label: "Parking: what to confirm" },
+    { href: "/nearby/tuyen-lam-lake/", label: "Tuyen Lam Lake nearby" },
+  ],
+  highlights: [
+    { href: "/what-to-see/", label: "What to see first" },
+    { href: "/photo-spots/", label: "Photo spots on the route" },
+    { href: "/infinity-lake/", label: "Infinity Lake" },
+  ],
+};
 ---
 
 <section class="bg-[var(--ink)] py-16 text-white">
@@ -114,6 +132,22 @@ const photos: Record<TopicKey, "tunnel" | "tunnel2" | "lake"> = {
 
 <section class="py-20">
   <div class="mx-auto max-w-4xl px-5 lg:px-8">
+    {
+      locale === "en" && (
+        <div class="mb-10 rounded-[1.8rem] border border-[#0a2931]/10 bg-white p-6">
+          <p class="kicker text-[var(--sea)]">Next questions</p>
+          <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+            {guideLinks[topic].map((link) => (
+              <li>
+                <a href={link.href} class="underline hover:opacity-70">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
     <div
       class="shell overflow-hidden border border-[#0a2931]/10 bg-[#dbe7df] p-2"
     >

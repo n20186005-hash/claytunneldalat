@@ -3,6 +3,7 @@ import { localizedPath, ui, type Locale } from "../i18n";
 import { ATTRACTION as A, MAPS_EMBED } from "../data/site";
 import { guides } from "../content";
 import { topics } from "../content/topics";
+import { guideGroups, guidePath } from "../content/guides";
 import Photo from "./Photo.astro";
 import WeatherSection from "./WeatherSection.astro";
 
@@ -501,3 +502,36 @@ const cards = [
     </div>
   </div>
 </section>
+
+{
+  locale === "en" && (
+    <section id="guides" class="border-t border-[#0a2931]/10 bg-white pb-24 pt-16">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <p class="kicker text-[var(--sea)]">Planning library</p>
+        <h2 class="display mt-3 text-5xl">Da Lat travel guides</h2>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
+          Thirty-six separate guides covering hours, arrival, the sculpture
+          route, photography, nearby places, itineraries, food and where to
+          stay. Each page answers one search question rather than repeating the
+          home page.
+        </p>
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          {guideGroups.map((group) => (
+            <div class="card shell p-7">
+              <h3 class="display text-2xl">{group.label}</h3>
+              <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+                {group.pages.map((page) => (
+                  <li>
+                    <a href={guidePath(page.slug)} class="underline hover:opacity-70">
+                      {page.h1}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

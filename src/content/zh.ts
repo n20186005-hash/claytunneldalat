@@ -1,11 +1,11 @@
 import type { GuideContent } from "./types";
 export const zh: GuideContent = {
-  metaTitle: "大叻泥雕隧道｜門票、開放資訊與交通指南",
+  metaTitle: "大叻泥雕公園（泥雕隧道）｜門票、開放時間與交通指南",
   metaDescription:
-    "規劃Đường Hầm Điêu Khắc：門票與開放資訊的核實限制、省旅遊目錄來源、交通確認、雕塑主題與天氣。",
+    "規劃大叻泥雕公園（Đường Hầm Điêu Khắc）：省旅遊目錄票價區間、需再確認的開放時間、交通方式、拍照位置與泉林湖周邊安排。",
   heroKicker: "Da Lat大叻 · Lam Dong林同 · 越南",
-  heroTitle: "Đường Hầm Điêu Khắc",
-  heroSub: "泥雕隧道 · 大叻",
+  heroTitle: "大叻泥雕公園",
+  heroSub: "– 泥雕隧道 · Đường Hầm Điêu Khắc",
   heroLead:
     "位於泉林湖旅遊區的雕塑景點。省旅遊目錄介紹以未燒製黏土呈現建築與景觀的作品；出發前先確認票務與實際入口。",
   heroStats: [

@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GuideArticle from "../components/GuideArticle.astro";
+import { allGuides, type GuidePage } from "../content/guides";
+import { articleSchema, breadcrumbSchema } from "../lib/schema";
+import { SITE_URL } from "../config";
+
+export function getStaticPaths() {
+  return allGuides.map((page) => ({
+    params: { guide: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: GuidePage;
+}
+
+const { page } = Astro.props;
+const path = `/${page.slug}/`;
+const url = new URL(path, SITE_URL).href;
+const jsonLd = [
+  articleSchema({
+    url,
+    headline: page.h1,
+    description: page.description,
+    dateModified: "2026-11-10",
+    section: page.group,
+  }),
+  breadcrumbSchema("en", url, page.h1),
+];
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="home"
+  title={page.title}
+  description={page.description}
+  canonicalOverride={path}
+  alternates={[
+    { lang: "en", href: url },
+    { lang: "x-default", href: url },
+  ]}
+  jsonLd={jsonLd}
+>
+  <GuideArticle page={page} />
+</BaseLayout>

@@ -1,11 +1,11 @@
 import type { GuideContent } from "./types";
 export const vi: GuideContent = {
-  metaTitle: "Đường Hầm Điêu Khắc Đà Lạt | Giá vé, giờ và hướng dẫn",
+  metaTitle: "Đường Hầm Điêu Khắc Đà Lạt – Giá Vé, Giờ Mở Cửa & Kinh Nghiệm",
   metaDescription:
-    "Thông tin tham quan Đường Hầm Điêu Khắc: giới hạn xác minh giá vé, giờ mở cửa, nguồn du lịch tỉnh, di chuyển, chủ đề điêu khắc và thời tiết.",
+    "Kinh nghiệm tham quan Đường Hầm Điêu Khắc (Đường Hầm Đất Sét) Đà Lạt: giá vé theo danh bạ tỉnh, giờ mở cửa cần xác nhận, đường đi, điểm chụp ảnh và khu hồ Tuyền Lâm.",
   heroKicker: "Đà Lạt · Lâm Đồng · Việt Nam",
-  heroTitle: "Đường Hầm Điêu Khắc",
-  heroSub: "Clay Tunnel · Đà Lạt",
+  heroTitle: "Đường Hầm Điêu Khắc Đà Lạt",
+  heroSub: "– Đường Hầm Đất Sét · Clay Tunnel",
   heroLead:
     "Điểm điêu khắc trong khu du lịch hồ Tuyền Lâm. Danh bạ du lịch tỉnh mô tả các mô hình kiến trúc và cảnh quan bằng đất sét không nung; hãy xác nhận vé và lối vào trước khi đi.",
   heroStats: [

@@ -1,0 +1,204 @@
+---
+import Photo from "./Photo.astro";
+import {
+  GROUP_META,
+  guidePath,
+  relatedGuides,
+  type GuidePage,
+} from "../content/guides";
+import { deepDiveFor } from "../content/guides/deepDive";
+import { ATTRACTION as A, MAPS_EMBED } from "../data/site";
+
+interface Props {
+  page: GuidePage;
+}
+
+const { page } = Astro.props;
+const group = GROUP_META[page.group];
+const related = relatedGuides(page);
+const extra = deepDiveFor(page.slug);
+const bodySections = [...page.sections, ...(extra?.sections ?? [])];
+---
+
+<section class="bg-[var(--ink)] py-16 text-white">
+  <div class="mx-auto max-w-4xl px-5 lg:px-8">
+    <nav class="text-sm text-white/65" aria-label="Breadcrumb">
+      <a href="/" class="underline">Clay Tunnel Da Lat</a> › <span
+        >{group.label}</span
+      >
+      › <span>{page.h1}</span>
+    </nav>
+    <p class="kicker mt-6 text-[#b9d8d1]">{group.kicker}</p>
+    <h1 class="display mt-4 text-4xl leading-tight sm:text-5xl">{page.h1}</h1>
+    <p class="mt-6 text-lg leading-8 text-white/85">{page.lead}</p>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto grid max-w-4xl gap-10 px-5 lg:px-8">
+    {
+      page.facts && (
+        <dl class="grid grid-cols-1 gap-4 rounded-[1.8rem] border border-[#0a2931]/10 bg-white p-6 sm:grid-cols-2">
+          {page.facts.map((fact) => (
+            <div>
+              <dt class="text-xs font-black uppercase tracking-wide text-slate-500">
+                {fact.label}
+              </dt>
+              <dd class="mt-1 text-lg font-semibold text-slate-800">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      bodySections.map((section, index) => (
+        <article>
+          <h2 class="display text-3xl">{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class="mt-4 leading-8 text-slate-700">{paragraph}</p>
+          ))}
+          {section.bullets && (
+            <ul class="mt-5 space-y-2 pl-1">
+              {section.bullets.map((bullet) => (
+                <li class="flex gap-3 leading-7 text-slate-700">
+                  <span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--sun)]" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {index === 0 && (
+            <figure class="mt-7 overflow-hidden rounded-[1.8rem] border border-[#0a2931]/10">
+              <Photo
+                photo={page.photo}
+                alt={page.photoAlt}
+                class="photo aspect-[16/9]"
+              />
+              <figcaption class="photo-credit p-4">
+                Historic image used for context, not a current-condition
+                photograph. <a href="/photo-credits/" class="underline"
+                  >Photo credits</a
+                >.
+              </figcaption>
+            </figure>
+          )}
+          {index === 0 && extra?.timetable && (
+            <div class="mt-8 overflow-x-auto rounded-[1.8rem] border border-[#0a2931]/10">
+              <table class="w-full border-collapse text-left text-sm">
+                <caption class="sr-only">Suggested itinerary timetable</caption>
+                <thead class="bg-[#dbe7df]">
+                  <tr>
+                    <th scope="col" class="p-4 font-black">Time</th>
+                    <th scope="col" class="p-4 font-black">Stop</th>
+                    <th scope="col" class="p-4 font-black">What to check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {extra.timetable.map((row) => (
+                    <tr class="border-t border-[#0a2931]/10 align-top">
+                      <td class="whitespace-nowrap p-4 font-semibold">{row.time}</td>
+                      <td class="p-4 font-semibold">{row.stop}</td>
+                      <td class="p-4 leading-7 text-slate-700">{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {index === 0 && extra?.timetableNote && (
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              {extra.timetableNote}
+            </p>
+          )}
+        </article>
+      ))
+    }
+
+    <p class="text-sm leading-6 text-slate-600">
+      {page.updated}. Prices, hours and access are attributed references, not
+      live operator information.
+      <a href={A.officialUrl} class="underline">Provincial directory ↗</a>
+    </p>
+    <p class="text-sm leading-6 text-slate-500">
+      This is an independent guide, not the operator or a ticket seller. Confirm
+      current prices, opening, access and photography rules before travelling.
+    </p>
+  </div>
+</section>
+
+<section id="faq" class="border-y border-[#0a2931]/10 bg-white py-20">
+  <div class="mx-auto max-w-4xl px-5 lg:px-8">
+    <p class="kicker text-[var(--sea)]">Practical answers</p>
+    <h2 class="display mt-3 text-4xl">Frequently asked questions</h2>
+    <div class="mt-8 space-y-5">
+      {
+        page.faq.map((item) => (
+          <details class="card shell p-6 [&_summary]:cursor-pointer [&_summary]:text-lg [&_summary]:font-black">
+            <summary>{item.q}</summary>
+            <p class="mt-4 leading-7 text-slate-700">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-20">
+  <div class="mx-auto max-w-4xl px-5 lg:px-8">
+    <div class="shell overflow-hidden border border-[#0a2931]/10 bg-[#dbe7df] p-2">
+      <iframe
+        title="Map locating the attraction"
+        class="h-[420px] w-full rounded-[1.6rem] border-0"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        src={MAPS_EMBED}></iframe>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={A.mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full bg-[#0a2931] px-6 py-3 text-sm font-black text-white"
+        >Get directions ↗</a
+      >
+      <a
+        href={A.officialUrl}
+        class="rounded-full border border-[#0a2931]/25 px-6 py-3 text-sm font-black"
+        >Provincial directory ↗</a
+      >
+      <a
+        href="/"
+        class="rounded-full border border-[#0a2931]/25 px-6 py-3 text-sm font-black"
+        >Clay Tunnel Da Lat guide ↗</a
+      >
+    </div>
+  </div>
+</section>
+
+{
+  related.length > 0 && (
+    <section class="pb-24">
+      <div class="mx-auto max-w-4xl px-5 lg:px-8">
+        <p class="kicker text-[var(--sea)]">Related guides</p>
+        <h2 class="display mt-3 text-4xl">Read next</h2>
+        <div class="mt-7 grid gap-6 sm:grid-cols-2">
+          {related.map((item) => (
+            <a
+              href={guidePath(item.slug)}
+              class="card shell block p-7 hover:bg-white"
+            >
+              <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                {GROUP_META[item.group].label}
+              </p>
+              <h3 class="display mt-2 text-2xl">{item.h1}</h3>
+              <p class="mt-3 leading-7 text-slate-700">{item.lead}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

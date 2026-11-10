@@ -74,6 +74,38 @@ function localizedHome(locale: Locale): string {
   return locale === "en" ? "/" : `/${locale}/`;
 }
 
+/**
+ * Article graph for the English guide pages. Rating and opening-hours
+ * properties are deliberately omitted: neither is verified for this attraction.
+ */
+export function articleSchema(args: {
+  url: string;
+  headline: string;
+  description: string;
+  dateModified: string;
+  section?: string;
+}) {
+  const org = {
+    "@type": "Organization",
+    name: "Clay Tunnel Da Lat independent guide",
+    url: SITE_URL,
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: args.headline,
+    description: args.description,
+    dateModified: args.dateModified,
+    inLanguage: "en",
+    mainEntityOfPage: args.url,
+    articleSection: args.section,
+    isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website` },
+    about: { "@type": "TouristAttraction", "@id": ATTRACTION_ID },
+    author: org,
+    publisher: org,
+  };
+}
+
 export function websiteSchema(locale: Locale) {
   return {
     "@context": "https://schema.org",

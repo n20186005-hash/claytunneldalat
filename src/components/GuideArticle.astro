@@ -35,7 +35,7 @@ const bodySections = [...page.sections, ...(extra?.sections ?? [])];
 </section>
 
 <section class="py-16">
-  <div class="mx-auto grid max-w-4xl gap-10 px-5 lg:px-8">
+  <div class:list={["mx-auto grid max-w-4xl gap-10 px-5 lg:px-8", page.slug === "itineraries/full-day" && "grid-cols-[minmax(0,1fr)]"]}>
     {
       page.facts && (
         <dl class="grid grid-cols-1 gap-4 rounded-[1.8rem] border border-[#0a2931]/10 bg-white p-6 sm:grid-cols-2">
@@ -58,7 +58,7 @@ const bodySections = [...page.sections, ...(extra?.sections ?? [])];
         <p class="kicker text-[var(--sea)]">Guided alternative</p>
         <h2 id="tour-heading" class="display mt-3 text-3xl">Explore Da Lat with a guide</h2>
         <p class="mt-4 leading-7 text-slate-700">Prefer an arranged day? This separate 6–8 hour city tour lists the Clay Tunnel along with other stops. Clay Tunnel admission is not included; check the selected option, current itinerary and all inclusions before booking. The self-guided plan below remains available.</p>
-        <a href="https://www.viator.com/tours/Da-Lat/Da-Lat-City-Tour/d60461-143181P11?pid=P00339361&amp;mcid=42383&amp;medium=link&amp;campaign=dalat" target="_blank" rel="sponsored noopener noreferrer" class="mt-5 flex min-h-12 w-full items-center justify-center rounded-full bg-[#0a2931] px-6 py-3 text-center font-black text-white hover:bg-[#174650] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#a85613]">View the Da Lat city tour on Viator ↗</a>
+        <a href="https://www.viator.com/tours/Da-Lat/Da-Lat-City-Tour/d60461-143181P11?pid=P00339361&amp;mcid=42383&amp;medium=link&amp;campaign=dalat" target="_blank" rel="sponsored noopener noreferrer" class="mt-5 flex min-h-[64px] w-full max-w-full items-center justify-center rounded-full bg-[#9a3412] px-6 py-3 text-center text-[18px] font-black leading-6 text-white hover:bg-[#7c2d12] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#0a2931] sm:w-[320px]">Check dates &amp; book on Viator ↗</a>
         <p class="mt-3 text-sm leading-6 text-slate-700">Affiliate link: we may earn a commission if you book through this link.</p>
       </aside>
     )}

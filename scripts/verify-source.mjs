@@ -12,7 +12,7 @@ const required = [
   'src/pages/privacy.astro','src/pages/terms.astro','src/pages/cookies.astro','src/pages/photo-credits.astro',
   'src/pages/404.astro',
   'src/data/site.ts','src/i18n.ts','src/content/en.ts','src/content/vi.ts','src/content/zh.ts','src/content/ko.ts',
-  'src/lib/schema.ts','src/lib/weather.ts',
+  'src/lib/schema.ts','src/components/WeatherSection.astro',
   'public/favicon.svg','public/robots.txt','public/_headers','PHOTO-SOURCES.md','SOURCES.md'
 ];
 const missing = required.filter((f) => !fs.existsSync(path.join(root, f)));

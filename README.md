@@ -12,7 +12,7 @@ Cloudflare deploy uses the existing connected project's command and config. The 
 
 Content: dated Maps snapshots and attributed provincial-directory facts, with undated tariffs/hours clearly distinguished from current operator information. No own review ratings or disputed hours schema. Private diagnostics do not belong in this public repository.
 
-Weather is loaded in the browser from Open-Meteo, validated, refreshed and expired; no build-time forecast is presented as current. It is a regional model, not an access notice or official warning.
+The weather section links to the official Xuân Hương – Đà Lạt forecast from Viet Nam’s National Center for Hydro-Meteorological Forecasting. The guide makes no automatic weather requests. Confirm access separately with the operator.
 
 Current scenic assets are explicitly labelled local geometric illustrations under CC0; the PNG social cover is a rasterized copy. Former unverified remote photographic fallbacks are retired. scripts/fetch-real-photos.mjs is an archival reference utility, not a source of approved current assets. See PHOTO-SOURCES.md.
 
